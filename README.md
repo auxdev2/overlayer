@@ -1,13 +1,15 @@
-# itch-presence
+<p align="center"><img src="assets/icon.png" width="128" alt="overlayer"></p>
 
-Show the itch.io game you are playing in Discord.
+# overlayer
 
-Games from itch.io almost never appear in Discord, because they never talk to
-Discord themselves. Discord only knows about a game when the game tells it, and
+Show the game you are playing in Discord.
+
+Games from itch.io, and most small games, never appear in Discord, because they
+never talk to Discord themselves. Discord only knows about a game when the game tells it, and
 a small indie build has no reason to. So you play something for two hours and
 your profile still says nothing.
 
-`itch-presence` fills that gap from the outside. It watches the processes on
+`overlayer` fills that gap from the outside. It watches the processes on
 your machine, and when one of the games in your list starts, it tells Discord
 what you are playing over Discord's own local socket. Nothing is added to the
 game, nothing is injected into it, and the game does not need to know.
@@ -37,7 +39,7 @@ application, so make one once:
 3. Optional: under **Rich Presence → Art Assets**, upload an image named
    `itch` so the activity has a picture instead of a blank square.
 
-Then write your games into `~/.config/itch-presence/games.conf`, one per line:
+Then write your games into `~/.config/overlayer/games.conf`, one per line:
 
 ```ini
 # process name       = what Discord should show
@@ -53,16 +55,16 @@ The process name is the executable's name, which is what you see in `htop` or
 Run it:
 
 ```sh
-itch-presence --client-id 1234567890123456789
+overlayer --client-id 1234567890123456789
 ```
 
 ## Usage
 
 ```
-itch-presence --client-id <ID> [OPTIONS]
+overlayer --client-id <ID> [OPTIONS]
 
 --client-id <ID>     Discord application id (see Setup)
--c, --config <FILE>  Games file (default: ~/.config/itch-presence/games.conf)
+-c, --config <FILE>  Games file (default: ~/.config/overlayer/games.conf)
 -w, --watch <PAIR>   Add a game now: process-name=Display Name (repeatable)
 -i, --interval <SEC> How often to look (default: 5)
     --once           Look once, set the activity, and exit
@@ -74,7 +76,7 @@ itch-presence --client-id <ID> [OPTIONS]
 Check your list before you run it for real:
 
 ```console
-$ itch-presence --list
+$ overlayer --list
   thefreakcircus           The Freak Circus
   ddlc                     Doki Doki Literature Club
 ```
@@ -91,7 +93,7 @@ $ itch-presence --list
 
 ```sh
 cargo build --release
-install -Dm755 target/release/itch-presence ~/.local/bin/itch-presence
+install -Dm755 target/release/overlayer ~/.local/bin/overlayer
 ```
 
 Keep it running in the background, or start it with your session.
