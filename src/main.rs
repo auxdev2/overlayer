@@ -1,4 +1,4 @@
-//! itch-presence: show the itch.io game you are playing in Discord.
+//! overlayer: show the game you are playing in Discord.
 //!
 //! Most games from itch.io never appear in Discord, because they never talk to
 //! Discord themselves. This watches the processes on the machine, and when one
@@ -18,14 +18,14 @@ use std::time::Duration;
 const VERSION: &str = env!("CARGO_PKG_VERSION");
 
 const USAGE: &str = "\
-itch-presence - show the itch.io game you are playing in Discord
+overlayer - show the game you are playing in Discord
 
 USAGE:
-    itch-presence --client-id <ID> [OPTIONS]
+    overlayer --client-id <ID> [OPTIONS]
 
 OPTIONS:
     --client-id <ID>     Discord application id (see the README)
-    -c, --config <FILE>  Games file (default: ~/.config/itch-presence/games.conf)
+    -c, --config <FILE>  Games file (default: ~/.config/overlayer/games.conf)
     -w, --watch <PAIR>   Add a game now: process-name=Display Name (repeatable)
     -i, --interval <SEC> How often to look (default: 5)
         --once           Look once, set the activity, and exit
@@ -70,14 +70,14 @@ fn run() -> Result<(), String> {
         return Ok(());
     }
     if args.iter().any(|arg| arg == "-V" || arg == "--version") {
-        println!("itch-presence {VERSION}");
+        println!("overlayer {VERSION}");
         return Ok(());
     }
 
     let home = env::var_os("HOME").map(PathBuf::from).ok_or("HOME is not set")?;
     let mut options = Options {
         client_id: String::new(),
-        config: home.join(".config/itch-presence/games.conf"),
+        config: home.join(".config/overlayer/games.conf"),
         games: Vec::new(),
         interval: 5,
         once: false,
@@ -148,7 +148,7 @@ fn run() -> Result<(), String> {
         return Err(format!(
             "give me a Discord application id with --client-id\n\
              Create one at https://discord.com/developers/applications (New Application), \
-             copy the Application ID, then run:\n\n    itch-presence --client-id <ID>\n\n{USAGE}"
+             copy the Application ID, then run:\n\n    overlayer --client-id <ID>\n\n{USAGE}"
         ));
     }
 
