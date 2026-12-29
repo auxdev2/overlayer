@@ -1,10 +1,10 @@
 [package]
-name = "itch-presence"
+name = "overlayer"
 version = "0.1.0"
 edition = "2021"
-description = "Show the itch.io game you are playing in Discord, without a plugin per game"
+description = "Show the game you are playing in Discord, without a plugin per game"
 license = "MIT"
-repository = "https://github.com/auxdev2/itch-presence"
+repository = "https://github.com/auxdev2/overlayer"
 
 [dependencies]
 
