@@ -147,7 +147,7 @@ fn nonce() -> String {
         .duration_since(UNIX_EPOCH)
         .map(|duration| duration.as_nanos())
         .unwrap_or(0);
-    format!("itch-presence-{now}")
+    format!("overlayer-{now}")
 }
 
 #[cfg(test)]
@@ -176,7 +176,7 @@ mod tests {
 
     #[test]
     fn a_connection_sends_a_handshake_then_an_activity() {
-        let directory = env::temp_dir().join(format!("itch-presence-test-{}", std::process::id()));
+        let directory = env::temp_dir().join(format!("overlayer-test-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&directory);
         std::fs::create_dir_all(&directory).unwrap();
         let socket = directory.join("discord-ipc-0");
